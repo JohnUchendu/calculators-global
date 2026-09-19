@@ -1,10 +1,14 @@
 // ─────────────────────────────────────────────
 //  AffiliateBox
-//  Renders a "recommended products" section.
-//  Add your actual affiliate links in the
-//  AFFILIATE_PRODUCTS map below.
+//  Renders a "recommended partners" section.
 //
-//  Usage in MDX:
+//  IMPORTANT: every `href` below is a "#" placeholder. Replace each one
+//  with your real, approved affiliate tracking link once you're accepted
+//  into a program — see the research notes shared alongside this file for
+//  which networks/programs fit each calculator and how to apply. Until
+//  you fill these in, the box renders but the links go nowhere.
+//
+//  Usage in MDX or JSX:
 //  <AffiliateBox type="mortgage" country="uk" />
 // ─────────────────────────────────────────────
 
@@ -12,16 +16,17 @@ interface AffiliateProduct {
   name:        string;
   description: string;
   cta:         string;
-  href:        string;   // your affiliate link
+  href:        string;   // ← replace with your real affiliate link
   badge?:      string;   // e.g. "Best rate", "Most popular"
 }
 
-type AffiliateType =
+export type AffiliateType =
   | "mortgage"
   | "personal-loan"
   | "car-loan"
   | "savings"
   | "investment"
+  | "retirement"
   | "general";
 
 interface AffiliateBoxProps {
@@ -31,30 +36,53 @@ interface AffiliateBoxProps {
   disclaimer?: string;
 }
 
+// ── Which affiliate box fits which calculator ─
+// Loan/EMI calculators point at general lending comparison offers;
+// mortgage, car-loan, savings and retirement get their own category.
+const TOOL_AFFILIATE_TYPE: Record<string, AffiliateType> = {
+  "loan-calculator":               "personal-loan",
+  "emi-calculator":                "personal-loan",
+  "personal-loan-calculator":      "personal-loan",
+  "mortgage-calculator":           "mortgage",
+  "car-loan-calculator":           "car-loan",
+  "compound-interest-calculator":  "investment",
+  "simple-interest-calculator":    "savings",
+  "savings-calculator":            "savings",
+  "retirement-savings-calculator": "retirement",
+};
+
+export function getAffiliateTypeForTool(slug: string): AffiliateType {
+  return TOOL_AFFILIATE_TYPE[slug] ?? "general";
+}
+
 // ── Affiliate products registry ───────────────
-// Replace hrefs with your actual affiliate links.
-// Add more products per type/country as needed.
+// Names reflect real, well-known programs in each category as of the
+// research done for this site (see the shared audit notes for commission
+// structure and how to apply — LendingTree/Credible/SoFi/etc. run mainly
+// through CJ Affiliate, Impact, and Awin). Swap in whichever programs you
+// actually get accepted to; these are a credible starting point, not a
+// guarantee of approval.
 
 const AFFILIATE_PRODUCTS: Record<AffiliateType, AffiliateProduct[]> = {
   mortgage: [
     {
-      name:        "Compare Mortgage Rates",
-      description: "See current rates from multiple lenders side by side.",
+      name:        "Compare mortgage rates",
+      description: "See current rates from multiple lenders side by side before you apply.",
       cta:         "Compare rates",
-      href:        "#",   // replace with affiliate link
+      href:        "#",
       badge:       "Most popular",
     },
     {
-      name:        "Mortgage Broker Service",
-      description: "A broker searches the market to find you the best deal.",
-      cta:         "Get a quote",
+      name:        "Mortgage broker match",
+      description: "A broker searches the market on your behalf to find competitive terms.",
+      cta:         "Get matched",
       href:        "#",
     },
   ],
   "personal-loan": [
     {
-      name:        "Personal Loan Comparison",
-      description: "Compare personal loan rates from top lenders in minutes.",
+      name:        "Compare personal loan offers",
+      description: "Check your rate from multiple lenders without affecting your credit score.",
       cta:         "Check your rate",
       href:        "#",
       badge:       "No credit impact",
@@ -62,33 +90,41 @@ const AFFILIATE_PRODUCTS: Record<AffiliateType, AffiliateProduct[]> = {
   ],
   "car-loan": [
     {
-      name:        "Car Finance Comparison",
-      description: "Compare auto loan and hire purchase deals in one place.",
+      name:        "Compare auto finance deals",
+      description: "See car loan and hire-purchase offers from several lenders in one place.",
       cta:         "Compare deals",
       href:        "#",
     },
   ],
   savings: [
     {
-      name:        "High-Yield Savings Accounts",
-      description: "Find the best savings rates available right now.",
+      name:        "High-yield savings accounts",
+      description: "Find accounts currently paying more than the national average rate.",
       cta:         "See top rates",
       href:        "#",
-      badge:       "Updated daily",
+      badge:       "Updated regularly",
     },
   ],
   investment: [
     {
-      name:        "Investment Platforms",
-      description: "Start investing with as little as $1. Compare platforms.",
-      cta:         "Start investing",
+      name:        "Investment platforms",
+      description: "Compare brokerages and robo-advisors if you want your money invested, not just saved.",
+      cta:         "Compare platforms",
+      href:        "#",
+    },
+  ],
+  retirement: [
+    {
+      name:        "Retirement account providers",
+      description: "Compare IRA/pension providers and robo-advisors built for long-term retirement saving.",
+      cta:         "Compare providers",
       href:        "#",
     },
   ],
   general: [
     {
-      name:        "Financial Comparison Tool",
-      description: "Compare financial products across categories.",
+      name:        "Financial comparison tool",
+      description: "Compare financial products across categories from vetted providers.",
       cta:         "Compare now",
       href:        "#",
     },
@@ -102,7 +138,7 @@ export default function AffiliateBox({
   disclaimer,
 }: AffiliateBoxProps) {
   const products = AFFILIATE_PRODUCTS[type] ?? AFFILIATE_PRODUCTS.general;
-  const heading  = title ?? "Recommended options";
+  const heading  = title ?? "Compare real offers";
 
   return (
     <div className="my-8 rounded-2xl border border-gray-200 bg-white overflow-hidden">
@@ -112,6 +148,16 @@ export default function AffiliateBox({
         {country && (
           <span className="text-xs text-gray-400">{country}</span>
         )}
+      </div>
+
+      {/* Disclosure — placed directly above the links themselves, not
+          buried in the page footer, per FTC "clear and conspicuous"
+          placement guidance for affiliate/sponsored content. */}
+      <div className="px-5 py-2.5 bg-amber-50 border-b border-amber-100">
+        <p className="text-xs text-amber-700">
+          {disclaimer ??
+            "Advertising disclosure: MoneyToolsLab may earn a commission if you click a link below and open an account or complete an application, at no extra cost to you. This does not affect our calculator results, and we don't accept payment to change how those results are calculated."}
+        </p>
       </div>
 
       {/* Products */}
@@ -146,14 +192,6 @@ export default function AffiliateBox({
             </a>
           </div>
         ))}
-      </div>
-
-      {/* Disclaimer */}
-      <div className="px-5 py-2.5 border-t border-gray-100 bg-gray-50">
-        <p className="text-xs text-gray-400">
-          {disclaimer ??
-            "CalcNest may earn a commission from these links at no cost to you. We only recommend products we believe are genuinely useful."}
-        </p>
       </div>
     </div>
   );

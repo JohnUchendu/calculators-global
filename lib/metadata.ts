@@ -10,9 +10,9 @@ import { TOOLS, getAllSlugs } from "@/lib/constants";
 import { GEO_CONFIGS, getGeoBySlug } from "@/lib/geo";
 import { getSeoContent } from "@/lib/seo";
 
-const SITE_URL   = "https://www.calcnest.com";
-const SITE_NAME  = "CalcNest";
-const AUTHOR     = "CalcNest";
+const SITE_URL   = "https://www.moneytoolslab.com";
+const SITE_NAME  = "MoneyToolsLab";
+const AUTHOR     = "MoneyToolsLab";
 
 type SlugParams = { params: Promise<{ slug: string }> };
 
@@ -44,8 +44,8 @@ export async function generateToolMetadata(
   const geoSymbol = geo.key !== "global" ? ` (${geo.currencySymbol})` : "";
   const geoFlag   = geo.key !== "global" ? `${geo.flag} ` : "";
 
-  const title       = `${tool.title}${geoLabel} — Free Online Calculator${geoSymbol}`;
-  const description = `${geoFlag}Free ${tool.title}${geoLabel}. ${tool.description} No sign-up required. Instant results.`;
+  const title       = `Free ${tool.title}${geoLabel} (2026)${geoSymbol}`;
+  const description = `${geoFlag}Free ${tool.title}${geoLabel} for 2026. ${tool.description} No sign-up required. Instant results.`;
   const canonical   = `${SITE_URL}/${slug}`;
 
   // Pull FAQ content for keyword enrichment
@@ -67,8 +67,10 @@ export async function generateToolMetadata(
         ]
       : []),
     `free ${tool.shortTitle.toLowerCase()} calculator`,
+    `${tool.shortTitle.toLowerCase()} calculator 2026`,
     "online calculator",
     "free calculator",
+    "2026",
     SITE_NAME.toLowerCase(),
     ...faqKeywords,
   ];

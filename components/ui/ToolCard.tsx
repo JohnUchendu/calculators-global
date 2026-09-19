@@ -13,13 +13,11 @@ export default function ToolCard({ tool }: ToolCardProps) {
       href={`/${tool.slug}`}
       className="group flex flex-col bg-white border border-gray-200 rounded-2xl p-5 hover:border-green-300 hover:shadow-md transition-all duration-200"
     >
-      {/* Icon — styled abbreviation pill */}
+      {/* Icon */}
       <div
         className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${colors.bg} group-hover:scale-105 transition-transform duration-200`}
       >
-        <span className={`text-[9px] font-bold tracking-wider uppercase ${colors.text}`}>
-          {tool.icon}
-        </span>
+        <tool.icon className={`w-5 h-5 ${colors.text}`} strokeWidth={2} />
       </div>
 
       {/* Title */}

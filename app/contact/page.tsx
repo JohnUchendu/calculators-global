@@ -3,7 +3,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Contact — MoneyToolsLab",
+  title: "Contact",
   description:
     "Get in touch with the MoneyToolsLab team. Report a bug, suggest a calculator, or ask a question.",
   alternates: { canonical: "https://www.moneytoolslab.com/contact" },

@@ -3,7 +3,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms of Use — MoneyToolsLab",
+  title: "Terms of Use",
   description: "Terms of use for MoneyToolsLab, operated by JKTL LLC.",
   alternates: { canonical: "https://www.moneytoolslab.com/terms" },
 };

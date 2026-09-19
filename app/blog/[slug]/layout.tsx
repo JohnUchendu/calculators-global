@@ -22,12 +22,15 @@ export async function generateMetadata(
   const { slug } = await params;
   const post     = getPostBySlug(slug);
 
-  if (!post) return { title: `Article not found | ${SITE_NAME}` };
+  // Plain string titles here would double up with the root layout's
+  // "%s | MoneyToolsLab" template ("... | MoneyToolsLab | MoneyToolsLab").
+  // Root layout applies the suffix, so these titles stay bare.
+  if (!post) return { title: "Article not found" };
 
   const canonical = `${SITE_URL}/blog/${slug}`;
 
   return {
-    title:           `${post.title} | ${SITE_NAME}`,
+    title:           post.title,
     description:     post.excerpt,
     keywords:        post.keywords,
     authors:         [{ name: post.author, url: SITE_URL }],

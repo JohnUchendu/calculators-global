@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.moneytoolslab.com"),
   title: {
-    default: "Finance Calculators — Free Money & Everyday Calculators",
-    template: "%s | Finance Calculators",
+    default: "MoneyToolsLab — Free Money & Everyday Calculators (2026)",
+    template: "%s | MoneyToolsLab",
   },
   description:
-    "Free, fast, and easy-to-use finance and everyday money calculators. Loan, mortgage, EMI, compound interest, savings, budget planner, and more.",
+    "Free, fast, and easy-to-use finance and everyday money calculators, updated for 2026. Loan, mortgage, EMI, compound interest, savings, budget planner, and more.",
   keywords: [
     "finance calculator",
     "loan calculator",
@@ -18,20 +19,20 @@ export const metadata: Metadata = {
     "savings calculator",
     "free calculators",
   ],
-  authors: [{ name: "Finance Calculators" }],
-  creator: "Finance Calculators",
+  authors: [{ name: "MoneyToolsLab" }],
+  creator: "MoneyToolsLab",
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Finance Calculators — Free Money & Everyday Calculators",
+    title: "MoneyToolsLab — Free Money & Everyday Calculators (2026)",
     description:
-      "Free, fast finance and everyday calculators. Loan, mortgage, savings, budgeting, and more — no sign-up required.",
-    siteName: "Finance Calculators",
+      "Free, fast finance and everyday calculators, updated for 2026. Loan, mortgage, savings, budgeting, and more — no sign-up required.",
+    siteName: "MoneyToolsLab",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Finance Calculators",
-    description: "Free finance and everyday money calculators.",
+    title: "MoneyToolsLab — Free Calculators (2026)",
+    description: "Free finance and everyday money calculators, updated for 2026.",
   },
   robots: {
     index: true,

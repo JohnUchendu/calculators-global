@@ -4,7 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "About — MoneyToolsLab",
+  title: "About",
   description:
     "MoneyToolsLab is a free financial calculator platform built by JKTL LLC. Learn about our mission to make personal finance tools accessible to everyone.",
   alternates: { canonical: "https://www.moneytoolslab.com/about" },

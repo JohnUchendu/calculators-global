@@ -135,7 +135,7 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
                       href={`/${tool.slug}`}
                       className="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-gray-50 transition-colors group"
                     >
-                      <span className="text-lg">{tool.icon}</span>
+                      <tool.icon className="w-4 h-4 text-gray-400 group-hover:text-green-600 transition-colors shrink-0" strokeWidth={2} />
                       <div>
                         <p className="text-xs font-medium text-gray-700 group-hover:text-green-700 transition-colors">
                           {tool.shortTitle}

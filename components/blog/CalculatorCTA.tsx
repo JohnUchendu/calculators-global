@@ -26,7 +26,7 @@ export default function CalculatorCTA({
         <p className="text-sm text-green-700 mb-3">{context}</p>
       )}
       <div className="flex items-center gap-3">
-        <span className="text-2xl">{tool.icon}</span>
+        <tool.icon className="w-6 h-6 text-green-700 shrink-0" strokeWidth={2} />
         <div className="flex-1">
           <p className="text-sm font-semibold text-green-800">{tool.title}</p>
           <p className="text-xs text-green-600 mt-0.5 line-clamp-1">{tool.description}</p>

@@ -3,13 +3,15 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Contact — MoneyToolsLab",
+  title: "Privacy Policy",
   description:
-    "Get in touch with the MoneyToolsLab team. Report a bug, suggest a calculator, or ask a question.",
-  alternates: { canonical: "https://www.moneytoolslab.com/contact" },
+    "How MoneyToolsLab collects, uses, and protects information when you use our free calculators, operated by JKTL LLC.",
+  alternates: { canonical: "https://www.moneytoolslab.com/privacy-policy" },
 };
 
-export default function ContactPage() {
+const LAST_UPDATED = "April 2026";
+
+export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
@@ -18,83 +20,167 @@ export default function ContactPage() {
         <div className="bg-white border-b border-gray-200">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
             <h1 className="text-3xl font-bold text-gray-900 mb-3">
-              Contact us
+              Privacy Policy
             </h1>
-            <p className="text-gray-500 text-lg">
-              We read every message. Typical response time is 1–2 business days.
+            <p className="text-gray-400 text-sm">
+              Last updated: {LAST_UPDATED}
             </p>
           </div>
         </div>
 
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+          <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-8 text-sm text-gray-600 leading-relaxed">
 
-          {/* Contact info */}
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 space-y-5">
-
-            <div>
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
-                Company
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">1. Overview</h2>
+              <p>
+                This Privacy Policy explains how <strong className="text-gray-800">JKTL LLC</strong>{" "}
+                ("MoneyToolsLab", "we", "us") handles information when you use{" "}
+                <strong>www.moneytoolslab.com</strong>. Our calculators are
+                free to use and do not require an account or sign-up.
               </p>
-              <p className="text-sm font-medium text-gray-800">JKTL LLC</p>
-            </div>
+            </section>
 
             <div className="h-px bg-gray-100" />
 
-            <div>
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
-                Email
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">2. Calculator inputs</h2>
+              <p>
+                The numbers you enter into our calculators (loan amounts,
+                interest rates, salaries, and similar figures) are processed{" "}
+                <strong className="text-gray-800">entirely in your browser</strong>.
+                We do not transmit, store, or have access to the values you
+                enter into any calculator.
               </p>
-              <a
-                href="mailto:info@jktl.com.ng"
-                className="text-sm font-medium text-green-600 hover:text-green-700 transition-colors"
-              >
-               info@jktl.com.ng
-              </a>
-            </div>
+            </section>
 
             <div className="h-px bg-gray-100" />
 
-            <div>
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
-                Website
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">3. Information we collect automatically</h2>
+              <p className="mb-3">
+                Like most websites, we automatically receive some technical
+                information when you visit, such as your approximate location
+                (country/region), device and browser type, pages visited, and
+                how you arrived at the site. This is collected through
+                standard web server logs and analytics tools and is used in
+                aggregate — it is not used to identify you personally.
               </p>
-              <p className="text-sm text-gray-600">www.moneytoolslab.com</p>
-            </div>
-          </div>
+              <p>
+                If contact forms are used elsewhere on the site, we collect
+                only the information you voluntarily submit (such as your
+                email address) to respond to your message.
+              </p>
+            </section>
 
-          {/* What to contact us about */}
-          <div>
-            <h2 className="text-base font-semibold text-gray-900 mb-3">
-              What can we help with?
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[
-                { title: "Bug report",         desc: "Found a calculation error or broken page?" },
-                { title: "Calculator request", desc: "Need a calculator we don't have yet?" },
-                { title: "Content feedback",   desc: "Spotted an error in an article?" },
-                { title: "Business inquiry",   desc: "Partnerships, sponsorships, or affiliate programs." },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-white border border-gray-200 rounded-xl p-4"
+            <div className="h-px bg-gray-100" />
+
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">4. Cookies and similar technologies</h2>
+              <p>
+                We may use cookies and similar technologies for essential site
+                functionality, to remember your preferences, and to
+                understand how visitors use the site through analytics.
+                Third-party services we use (such as analytics or advertising
+                partners) may set their own cookies subject to their own
+                privacy policies. You can control or disable cookies through
+                your browser settings at any time.
+              </p>
+            </section>
+
+            <div className="h-px bg-gray-100" />
+
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">5. Advertising and affiliate links</h2>
+              <p>
+                MoneyToolsLab may display advertising and contains affiliate
+                links to third-party financial products and services, as
+                described in our{" "}
+                <a href="/terms" className="text-green-600 hover:text-green-700 transition-colors">
+                  Terms of Use
+                </a>. Advertising and affiliate partners may use cookies or
+                similar technologies to serve relevant ads and measure
+                performance. We do not share the values you enter into our
+                calculators with advertisers.
+              </p>
+            </section>
+
+            <div className="h-px bg-gray-100" />
+
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">6. How we use information</h2>
+              <p>
+                Any information we do collect is used to operate and improve
+                the site — for example, understanding which calculators are
+                most useful, fixing bugs, and responding to messages sent
+                through our contact channels. We do not sell personal
+                information to third parties.
+              </p>
+            </section>
+
+            <div className="h-px bg-gray-100" />
+
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">7. Data retention</h2>
+              <p>
+                Calculator inputs are never stored, since they are processed
+                only in your browser and discarded when you close or navigate
+                away from the page. Aggregate analytics data is retained only
+                as long as needed for the purposes described above.
+              </p>
+            </section>
+
+            <div className="h-px bg-gray-100" />
+
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">8. Children's privacy</h2>
+              <p>
+                MoneyToolsLab is not directed at children under 13, and we do
+                not knowingly collect personal information from children.
+              </p>
+            </section>
+
+            <div className="h-px bg-gray-100" />
+
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">9. Your rights</h2>
+              <p>
+                Depending on where you live, you may have rights to access,
+                correct, or request deletion of personal information we hold
+                about you. Since we do not require an account and do not
+                store calculator inputs, in most cases we hold very little
+                personal information to begin with. To make a request, use
+                the details in the Contact section below.
+              </p>
+            </section>
+
+            <div className="h-px bg-gray-100" />
+
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">10. Changes to this policy</h2>
+              <p>
+                We may update this Privacy Policy from time to time. Changes
+                are effective immediately upon posting to this page, and the
+                "Last updated" date above will reflect the most recent
+                revision.
+              </p>
+            </section>
+
+            <div className="h-px bg-gray-100" />
+
+            <section>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">11. Contact</h2>
+              <p>
+                For questions about this Privacy Policy, contact us at{" "}
+                <a
+                  href="mailto:info@jktl.com.ng"
+                  className="text-green-600 hover:text-green-700 transition-colors"
                 >
-                  <p className="text-sm font-semibold text-gray-800 mb-0.5">
-                    {item.title}
-                  </p>
-                  <p className="text-xs text-gray-500">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+                  info@jktl.com.ng
+                </a>.
+              </p>
+            </section>
 
-          {/* Disclaimer */}
-          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5">
-            <p className="text-sm text-amber-700 leading-relaxed">
-              <strong>Please note:</strong> MoneyToolsLab does not provide
-              financial, legal, or tax advice. Our calculators are for
-              informational purposes only. For personalised financial guidance,
-              please consult a qualified professional.
-            </p>
           </div>
         </div>
       </main>

@@ -4,63 +4,14 @@
 //  FAQ data, internal links — all in one place.
 // ─────────────────────────────────────────────
 
-import type { Metadata } from "next";
-import { type Tool } from "@/lib/constants";
-import { type GeoConfig, GEO_CONFIGS } from "@/lib/geo";
+import { type GeoConfig } from "@/lib/geo";
 
-const SITE_NAME = "CalcNest";
-const SITE_URL  = "https://www.calcnest.com";
-const SITE_DESC = "Free finance and everyday money calculators — no sign-up required.";
-
-// ── generateMetadata ─────────────────────────
-
-export function buildMetadata(tool: Tool, geo?: GeoConfig): Metadata {
-  const g         = geo ?? GEO_CONFIGS.global;
-  const geoLabel  = g.key !== "global" ? ` in ${g.label}` : "";
-  const geoSuffix = g.key !== "global" ? ` (${g.currencySymbol})` : "";
-
-  const title       = `${tool.title}${geoLabel} — Free Online Calculator${geoSuffix}`;
-  const description = buildMetaDescription(tool, g);
-  const canonical   = `${SITE_URL}/${tool.slug}${g.urlSuffix}`;
-
-  return {
-    title,
-    description,
-    keywords: [
-      ...tool.keywords,
-      ...(g.key !== "global" ? [g.label, g.seo.countryAdj ?? g.label, g.currency] : []),
-      "free calculator",
-      "online calculator",
-      SITE_NAME.toLowerCase(),
-    ],
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: SITE_NAME,
-      type: "website",
-      locale: g.locale,
-    },
-    twitter: {
-      card: "summary",
-      title,
-      description,
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
-}
-
-function buildMetaDescription(tool: Tool, geo: GeoConfig): string {
-  const geo_   = geo.key !== "global" ? ` in ${geo.label} (${geo.currency})` : "";
-  const prefix = geo.key !== "global" ? `${geo.flag} ` : "";
-  return `${prefix}Free ${tool.title}${geo_}. ${tool.description} No sign-up needed.`;
-}
+// Per-page metadata (title, description, canonical, hreflang, OG/Twitter,
+// FAQ JSON-LD) lives in lib/metadata.ts and is wired into
+// app/(calculators)/[slug]/layout.tsx. This file used to also define a
+// buildMetadata() generator, but it was never imported anywhere, hardcoded
+// a stale "calcnest.com" domain from an earlier rebrand, and duplicated
+// lib/metadata.ts — removed to avoid the two drifting apart again.
 
 // ── SEO content block data ────────────────────
 // Used below each calculator to feed Google content.

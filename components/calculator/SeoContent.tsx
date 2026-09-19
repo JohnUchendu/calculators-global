@@ -3,6 +3,7 @@ import { type SeoContent } from "@/lib/seo";
 import { TOOLS, type Tool } from "@/lib/constants";
 import { type GeoConfig, GEO_CONFIGS } from "@/lib/geo";
 import { getPostsForTool, BLOG_CATEGORY_COLORS } from "@/lib/blog";
+import AffiliateBox, { getAffiliateTypeForTool } from "@/components/blog/AffiliateBox";
 
 interface SeoContentBlockProps {
   content: SeoContent;
@@ -71,6 +72,12 @@ export default function SeoContentBlock({
             ))}
           </div>
         </div>
+
+        {/* Recommended partners — affiliate links, clearly disclosed */}
+        <AffiliateBox
+          type={getAffiliateTypeForTool(tool.slug)}
+          country={g.key !== "global" ? g.label : undefined}
+        />
       </div>
 
       {/* Related calculators */}
@@ -86,7 +93,7 @@ export default function SeoContentBlock({
                 href={`/${related.slug}${geoSuffix}`}
                 className="flex items-center gap-2 p-3 bg-white border border-gray-200 rounded-xl hover:border-green-300 hover:shadow-sm transition-all text-sm group"
               >
-                <span className="text-lg">{related.icon}</span>
+                <related.icon className="w-4 h-4 text-gray-400 group-hover:text-green-600 transition-colors shrink-0" strokeWidth={2} />
                 <span className="text-gray-700 group-hover:text-green-700 font-medium text-xs leading-tight">
                   {related.shortTitle}
                 </span>
