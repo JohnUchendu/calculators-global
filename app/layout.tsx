@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "MoneyToolsLab" }],
   creator: "MoneyToolsLab",
+  other: {
+    "google-adsense-account": "ca-pub-5567288325611826",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
