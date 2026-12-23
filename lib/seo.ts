@@ -4,7 +4,8 @@
 //  FAQ data, internal links — all in one place.
 // ─────────────────────────────────────────────
 
-import { type GeoConfig } from "@/lib/geo";
+import { formatGeo, type GeoConfig } from "@/lib/geo";
+import { calculateLoanSummary } from "@/lib/calculators/loan";
 
 // Per-page metadata (title, description, canonical, hreflang, OG/Twitter,
 // FAQ JSON-LD) lives in lib/metadata.ts and is wired into
@@ -35,15 +36,24 @@ export function getSeoContent(toolSlug: string, geo: GeoConfig): SeoContent {
   const base = BASE_SEO_CONTENT[toolSlug];
   if (!base) return FALLBACK_CONTENT;
 
-  // Geo-specific overrides where relevant
-  if (geo.key === "global") return base;
-
+  const localize = (text: string) => {
+    const localized = geo.key === "global"
+      ? text.replace(/ in \[GEO\] and (?:everywhere else|beyond)/g, " worldwide")
+          .replace(/ in \[GEO\]/g, "")
+          .replace(/\[GEO\]/g, "your region")
+      : text.replace(/\[GEO\]/g, geo.label);
+    return localized.replace(/\[CURR\]/g, geo.currency);
+  };
+  const isPriorityLoan = ["loan-calculator", "personal-loan-calculator", "car-loan-calculator"].includes(toolSlug);
+  const faqs = geo.key === "global" || isPriorityLoan ? base.faqs : buildGeoFaqs(toolSlug, geo, base.faqs);
   return {
     ...base,
-    intro: base.intro.replace(/\[GEO\]/g, geo.label).replace(/\[CURR\]/g, geo.currency),
-    howItWorks: base.howItWorks.replace(/\[GEO\]/g, geo.label),
-    example: buildGeoExample(toolSlug, geo),
-    faqs: buildGeoFaqs(toolSlug, geo, base.faqs),
+    intro: localize(base.intro),
+    howItWorks: localize(base.howItWorks),
+    example: isPriorityLoan
+      ? buildVerifiedLoanExample(toolSlug, geo)
+      : localize(geo.key === "global" ? base.example : buildGeoExample(toolSlug, geo)),
+    faqs: faqs.map(({ q, a }) => ({ q: localize(q), a: localize(a) })),
   };
 }
 
@@ -104,8 +114,8 @@ const BASE_SEO_CONTENT: Record<string, SeoContent> = {
   },
 
   "personal-loan-calculator": {
-    intro: `A personal loan calculator helps you understand the true cost of borrowing before you sign. Whether you need funds for medical bills, education, home improvement, or a major purchase in [GEO], this tool shows your exact monthly repayment and total interest cost in seconds.`,
-    howItWorks: `Select your loan purpose, enter the loan amount and interest rate, and choose your repayment period. The calculator shows your monthly repayment and full cost breakdown. A yearly amortisation table helps you visualise how the balance decreases over time.`,
+    intro: `A personal loan calculator helps you understand the true cost of borrowing before you sign. Whether you need funds for medical bills, education, home improvement, or a major purchase in [GEO], this tool estimates your monthly repayment and total interest cost in seconds.`,
+    howItWorks: `Enter the loan amount and annual interest rate, then choose your repayment period. The calculator estimates your monthly repayment, total interest and total repayment. Results assume a fixed-rate loan and exclude additional fees.`,
     example: `A personal loan of $5,000 at 12% per annum over 24 months results in a monthly payment of approximately $235, with total interest of around $647 over the loan period.`,
     faqs: [
       { q: "What is a typical personal loan interest rate?", a: "Rates vary widely — typically 6%–36% depending on your credit score, income, lender, and country. Always compare multiple lenders before accepting an offer." },
@@ -117,14 +127,14 @@ const BASE_SEO_CONTENT: Record<string, SeoContent> = {
   },
 
   "car-loan-calculator": {
-    intro: `A car loan calculator lets you work out your monthly auto finance payment before setting foot in a dealership. By entering the vehicle price, your down payment, interest rate, and loan term, you can see your exact monthly commitment and the total cost of financing — keeping you in control of the negotiation in [GEO].`,
-    howItWorks: `Enter the vehicle price and your down payment — the difference is your loan amount. Then input the interest rate and loan term. The calculator shows your monthly payment, total interest, and the total cost of the vehicle including financing. A yearly breakdown helps you track balance reduction.`,
+    intro: `Use this car loan calculator (also called an auto loan calculator) to estimate your monthly car payment and total interest. Enter the vehicle price, down payment, annual interest rate and loan term to compare fixed-rate financing scenarios before visiting a dealership.`,
+    howItWorks: `Enter the vehicle price and your down payment — the difference is your loan amount. Then enter the annual interest rate and loan term. The calculator estimates your monthly payment, total interest and vehicle cost including financing. Taxes, trade-ins, insurance and fees are not automatically included.`,
     example: `Financing a $25,000 car with a $5,000 down payment at 6.5% over 60 months gives a monthly payment of about $388. Total interest paid is approximately $3,294, making the total vehicle cost around $28,294.`,
     faqs: [
       { q: "How much down payment should I put on a car?", a: "Aim for at least 10%–20% of the car price as a down payment. A larger deposit reduces your monthly payments and total interest, and helps avoid being 'underwater' on the loan." },
       { q: "Should I get dealer financing or a bank loan?", a: "Always compare both. Dealers sometimes offer promotional rates (e.g. 0% for 24 months) but may inflate the vehicle price. Get pre-approved from a bank first so you know your baseline rate." },
-      { q: "What is a good interest rate for a car loan?", a: "Rates vary by country and credit score. In the US, rates for new cars average 5%–7% for good credit. In Nigeria, car finance rates from banks typically range from 20%–28%." },
-      { q: "Is a longer car loan term better?", a: "A longer term lowers monthly payments but increases total interest paid. Most financial advisors recommend keeping car loan terms to 60 months or less." },
+      { q: "What is a good interest rate for a car loan?", a: "The rate depends on the lender, your credit profile, the vehicle and the loan term. Enter a rate from an actual lender quote to estimate the monthly payment." },
+      { q: "Is a longer car loan term better?", a: "For the same loan amount and a positive fixed interest rate, a longer term generally reduces monthly payments but increases total interest. Compare terms using the calculator." },
     ],
     relatedSlugs: RELATED_TOOLS["car-loan-calculator"],
   },
@@ -192,6 +202,24 @@ const FALLBACK_CONTENT: SeoContent = {
   ],
   relatedSlugs: [],
 };
+
+// Generate loan examples from the same math used in the live calculators.
+function buildVerifiedLoanExample(slug: string, geo: GeoConfig): string {
+  const d = geo.defaults;
+  const fmt = (amount: number) => formatGeo(amount, geo);
+  const car = slug === "car-loan-calculator";
+  const personal = slug === "personal-loan-calculator";
+  const vehiclePrice = d.loanAmount * 2.5;
+  const deposit = d.loanAmount * 0.5;
+  const principal = car ? vehiclePrice - deposit : d.loanAmount;
+  const annualRate = car ? d.carLoanRate : personal ? d.personalLoanRate : d.annualRate;
+  const termMonths = car ? 60 : personal ? 24 : 36;
+  const result = calculateLoanSummary({ principal, annualRate, termMonths });
+  const scenario = car
+    ? `A ${fmt(vehiclePrice)} car with a ${fmt(deposit)} down payment`
+    : `A loan of ${fmt(principal)}`;
+  return `${scenario} at an illustrative ${annualRate}% annual interest rate over ${termMonths} months gives an estimated monthly payment of ${fmt(result.monthlyPayment)}. Total interest is about ${fmt(result.totalInterest)}, with a total ${car ? "vehicle cost including the down payment" : "repayment"} of ${fmt(result.totalPayment + (car ? deposit : 0))}. Taxes, fees and insurance are not included.`;
+}
 
 // ── Geo example builder ───────────────────────
 

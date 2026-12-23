@@ -79,7 +79,7 @@ export function LoanCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
   }));
 
   return (
-    <CalculatorShell tool={tool}>
+    <CalculatorShell tool={tool} geoKey={geoKey}>
       <CalculatorLayout
         inputs={
           <>
@@ -97,7 +97,7 @@ export function LoanCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
               { label: "Total interest",  value: fmt(summary.totalInterest)  },
               { label: "Interest rate",   value: formatPercent(parseFloat(rate)||0) },
             ]} />
-            <InfoBox variant="info" title={`Rates in ${geo.label}`}>{geo.seo.rateNote}</InfoBox>
+            <InfoBox variant="info" title={geo.key === "global" ? "About interest rates" : `Rates in ${geo.label}`}>{geo.seo.rateNote}</InfoBox>
           </>
         }
         below={inputs.principal > 0 ? <ResultTable title="Yearly breakdown" columns={YEARLY_COLS} rows={tableRows} /> : null}
@@ -123,7 +123,7 @@ export function EmiCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
   const fmt = (v: number) => formatGeo(v, geo);
 
   return (
-    <CalculatorShell tool={tool}>
+    <CalculatorShell tool={tool} geoKey={geoKey}>
       <CalculatorLayout
         inputs={
           <>
@@ -141,7 +141,7 @@ export function EmiCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
               { label: "Total interest",      value: fmt(summary.totalInterest)   },
               { label: "Total amount payable",value: fmt(summary.totalPayment)    },
             ]} />
-            <InfoBox variant="info" title={`Rates in ${geo.label}`}>{geo.seo.rateNote}</InfoBox>
+            <InfoBox variant="info" title={geo.key === "global" ? "About interest rates" : `Rates in ${geo.label}`}>{geo.seo.rateNote}</InfoBox>
           </>
         }
       />
@@ -168,7 +168,7 @@ export function MortgageCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
   const fmt = (v: number) => formatGeo(v, geo);
 
   return (
-    <CalculatorShell tool={tool}>
+    <CalculatorShell tool={tool} geoKey={geoKey}>
       <CalculatorLayout
         inputs={
           <>
@@ -233,7 +233,7 @@ export function CompoundInterestCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
   const fmt = (v: number) => formatGeo(v, geo);
 
   return (
-    <CalculatorShell tool={tool}>
+    <CalculatorShell tool={tool} geoKey={geoKey}>
       <CalculatorLayout
         inputs={
           <>
@@ -278,7 +278,7 @@ export function SavingsCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
   const fmt = (v: number) => formatGeo(v, geo);
 
   return (
-    <CalculatorShell tool={tool}>
+    <CalculatorShell tool={tool} geoKey={geoKey}>
       <CalculatorLayout
         inputs={
           <>
@@ -332,7 +332,7 @@ export function RetirementSavingsCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
   const onTrack  = result.shortfall <= 0;
 
   return (
-    <CalculatorShell tool={tool}>
+    <CalculatorShell tool={tool} geoKey={geoKey}>
       <CalculatorLayout
         inputs={
           <>
@@ -386,12 +386,12 @@ export function PersonalLoanCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
   const fmt = (v: number) => formatGeo(v, geo);
 
   return (
-    <CalculatorShell tool={tool}>
+    <CalculatorShell tool={tool} geoKey={geoKey}>
       <CalculatorLayout
         inputs={
           <>
             <InputField label="Loan amount"          value={principal}  onChange={setPrincipal}  prefix={geo.currencySymbol} />
-            <SliderInput label="Annual interest rate" value={parseFloat(rate)||0} onChange={(v)=>setRate(String(v))} min={1} max={50} step={0.1} suffix="%" hint={`Typical range in ${geo.label}: ${d.personalLoanRate-5}%–${d.personalLoanRate+5}%`} />
+            <SliderInput label="Annual interest rate" value={parseFloat(rate)||0} onChange={(v)=>setRate(String(v))} min={1} max={50} step={0.1} suffix="%" hint="Enter the annual interest rate quoted by your lender." />
             <SelectField label="Loan term" value={termMonths} onChange={setTermMonths} options={LOAN_TERM_OPTIONS.filter(o=>parseInt(o.value)<=84)} />
             <div className="flex justify-end"><ResetButton onReset={()=>{ setPrincipal(String(d.loanAmount)); setRate(String(d.personalLoanRate)); setTermMonths("24"); }} /></div>
           </>
@@ -403,7 +403,7 @@ export function PersonalLoanCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
               { label: "Total repayment",   value: fmt(summary.totalPayment)   },
               { label: "Total interest",    value: fmt(summary.totalInterest)  },
             ]} />
-            <InfoBox variant="warning" title={`Rates in ${geo.label}`}>{geo.seo.rateNote}</InfoBox>
+            <InfoBox variant="warning" title={geo.key === "global" ? "About interest rates" : `Rates in ${geo.label}`}>{geo.seo.rateNote}</InfoBox>
           </>
         }
       />
@@ -434,7 +434,7 @@ export function CarLoanCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
   ];
 
   return (
-    <CalculatorShell tool={tool}>
+    <CalculatorShell tool={tool} geoKey={geoKey}>
       <CalculatorLayout
         inputs={
           <>
@@ -457,7 +457,7 @@ export function CarLoanCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
               { label: "Total interest",    value: fmt(summary.totalInterest)   },
               { label: "Total cost of car", value: fmt(summary.totalPayment + (parseFloat(downPayment)||0)) },
             ]} />
-            <InfoBox variant="tip" title={`Car finance in ${geo.label}`}>{geo.seo.rateNote}</InfoBox>
+            <InfoBox variant="tip" title={geo.key === "global" ? "About car financing" : `Car finance in ${geo.label}`}>{geo.seo.rateNote}</InfoBox>
           </>
         }
       />
@@ -481,7 +481,7 @@ export function SimpleInterestCalculatorGeo({ geoKey }: { geoKey: GeoKey }) {
   const fmt = (v: number) => formatGeo(v, geo);
 
   return (
-    <CalculatorShell tool={tool}>
+    <CalculatorShell tool={tool} geoKey={geoKey}>
       <CalculatorLayout
         inputs={
           <>

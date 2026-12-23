@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import { TOOLS, getAllSlugs } from "@/lib/constants";
 import { GEO_CONFIGS, getGeoBySlug } from "@/lib/geo";
 import { getSeoContent } from "@/lib/seo";
+import { getCalculatorCopy } from "@/lib/calculator-copy";
 
 const SITE_URL   = "https://www.moneytoolslab.com";
 const SITE_NAME  = "MoneyToolsLab";
@@ -41,11 +42,7 @@ export async function generateToolMetadata(
   }
 
   const geoLabel  = geo.key !== "global" ? ` in ${geo.label}` : "";
-  const geoSymbol = geo.key !== "global" ? ` (${geo.currencySymbol})` : "";
-  const geoFlag   = geo.key !== "global" ? `${geo.flag} ` : "";
-
-  const title       = `Free ${tool.title}${geoLabel} (2026)${geoSymbol}`;
-  const description = `${geoFlag}Free ${tool.title}${geoLabel} for 2026. ${tool.description} No sign-up required. Instant results.`;
+  const { title, description } = getCalculatorCopy(tool, geo);
   const canonical   = `${SITE_URL}/${slug}`;
 
   // Pull FAQ content for keyword enrichment
@@ -67,10 +64,8 @@ export async function generateToolMetadata(
         ]
       : []),
     `free ${tool.shortTitle.toLowerCase()} calculator`,
-    `${tool.shortTitle.toLowerCase()} calculator 2026`,
     "online calculator",
     "free calculator",
-    "2026",
     SITE_NAME.toLowerCase(),
     ...faqKeywords,
   ];
