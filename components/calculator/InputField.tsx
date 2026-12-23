@@ -54,12 +54,12 @@ export default function InputField({
           id={inputId}
           type={type}
           value={value}
-          min={min}
+          min={min ?? 0}
           max={max}
-          step={step}
+          step={step ?? "any"}
           placeholder={placeholder}
           disabled={disabled}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => onChange(e.target.valueAsNumber < 0 ? "0" : e.target.value)}
           className={`
             w-full rounded-lg border border-gray-300 bg-white text-gray-900
             text-sm py-2.5

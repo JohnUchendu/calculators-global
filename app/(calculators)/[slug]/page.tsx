@@ -2,8 +2,10 @@
 // ← This file stays as a SERVER COMPONENT (no "use client")
 
 import { notFound } from "next/navigation";
-import { getGeoBySlug, type GeoKey } from "@/lib/geo";
-import { getAllSlugs } from "@/lib/constants";
+import { getGeoBySlug } from "@/lib/geo";
+import SeoContent from "@/components/calculator/SeoContent";
+import { getSeoContent } from "@/lib/seo";
+import { getAllSlugs, getToolBySlug } from "@/lib/constants";
 
 import CalculatorClient from "./CalculatorClient";   // ← New client wrapper
 
@@ -24,9 +26,13 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
     : slug;
 
   // Registry moved to client side (or keep simple lookup here)
-  if (!baseSlug) {
+  const tool = getToolBySlug(baseSlug);
+  if (!tool || tool.ready === false) {
     notFound();
   }
 
-  return <CalculatorClient baseSlug={baseSlug} geoKey={geo.key} />;
+  return <>
+    <CalculatorClient key={slug} baseSlug={baseSlug} geoKey={geo.key} />
+    <SeoContent tool={tool} geo={geo} content={getSeoContent(baseSlug, geo)} />
+  </>;
 }

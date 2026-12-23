@@ -1,21 +1,21 @@
+import Measurement from "@/components/Measurement";
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.moneytoolslab.com"),
   title: {
-    default: "MoneyToolsLab — Free Money & Everyday Calculators (2026)",
+    default: "MoneyToolsLab — Free Money & Everyday Calculators",
     template: "%s | MoneyToolsLab",
   },
   description:
-    "Free, fast, and easy-to-use finance and everyday money calculators, updated for 2026. Loan, mortgage, EMI, compound interest, savings, budget planner, and more.",
+    "Free, fast, and easy-to-use finance and everyday money calculators. Loan, mortgage, EMI, compound interest, savings, and more.",
   keywords: [
     "finance calculator",
     "loan calculator",
     "mortgage calculator",
     "EMI calculator",
     "compound interest",
-    "budget planner",
     "savings calculator",
     "free calculators",
   ],
@@ -24,15 +24,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "MoneyToolsLab — Free Money & Everyday Calculators (2026)",
+    title: "MoneyToolsLab — Free Money & Everyday Calculators",
     description:
-      "Free, fast finance and everyday calculators, updated for 2026. Loan, mortgage, savings, budgeting, and more — no sign-up required.",
+      "Free, fast finance and everyday calculators. Loan, mortgage, savings, retirement, and more — no sign-up required.",
     siteName: "MoneyToolsLab",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MoneyToolsLab — Free Calculators (2026)",
-    description: "Free finance and everyday money calculators, updated for 2026.",
+    title: "MoneyToolsLab — Free Calculators",
+    description: "Free finance and everyday money calculators.",
   },
   robots: {
     index: true,
@@ -46,8 +46,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body>{children}<Measurement /></body>
     </html>
   );
 }

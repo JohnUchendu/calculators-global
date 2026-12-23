@@ -119,19 +119,9 @@ export function calculateCompoundInterest(
   const fvLump = principal * Math.pow(1 + r / n, n * years);
 
   // Future value of regular monthly contributions (if any)
-  // Convert monthly contribution to per-period contribution
-  const periodsTotal = n * years;
-  const ratePerPeriod = r / n;
-  const contributionPerPeriod = (monthlyContribution * 12) / n;
-
-  let fvContributions = 0;
-  if (monthlyContribution > 0 && ratePerPeriod > 0) {
-    fvContributions =
-      contributionPerPeriod *
-      ((Math.pow(1 + ratePerPeriod, periodsTotal) - 1) / ratePerPeriod);
-  } else if (monthlyContribution > 0) {
-    fvContributions = contributionPerPeriod * periodsTotal;
-  }
+  const monthlyRate = Math.expm1(n * Math.log1p(r / n) / 12);
+  const fvContributions = monthlyContribution * (monthlyRate === 0 ? years * 12 :
+    Math.expm1(years * 12 * Math.log1p(monthlyRate)) / monthlyRate);
 
   const totalAmount = fvLump + fvContributions;
   const totalContributions = monthlyContribution * 12 * years;
@@ -156,15 +146,15 @@ export function generateCompoundGrowthTable(
 
   const r = annualRate / 100;
   const n = FREQUENCY_MAP[frequency];
-  const ratePerPeriod = r / n;
-  const contributionPerPeriod = (monthlyContribution * 12) / n;
+  const ratePerPeriod = Math.expm1(n * Math.log1p(r / n) / 12);
+  const contributionPerPeriod = monthlyContribution;
 
   const rows: CompoundGrowthRow[] = [];
   let balance = principal;
   let totalContributed = principal;
 
   for (let year = 1; year <= years; year++) {
-    const periodsThisYear = n;
+    const periodsThisYear = 12;
     let interestThisYear = 0;
     const contributionsThisYear = monthlyContribution * 12;
 

@@ -3,7 +3,6 @@ import { type SeoContent } from "@/lib/seo";
 import { TOOLS, type Tool } from "@/lib/constants";
 import { type GeoConfig, GEO_CONFIGS } from "@/lib/geo";
 import { getPostsForTool, BLOG_CATEGORY_COLORS } from "@/lib/blog";
-import AffiliateBox, { getAffiliateTypeForTool } from "@/components/blog/AffiliateBox";
 
 interface SeoContentBlockProps {
   content: SeoContent;
@@ -20,7 +19,7 @@ export default function SeoContentBlock({
   const geoSuffix  = g.key !== "global" ? g.urlSuffix : "";
   const relatedTools = content.relatedSlugs
     .map((slug) => TOOLS.find((t) => t.slug === slug))
-    .filter(Boolean) as Tool[];
+    .filter((related): related is Tool => Boolean(related && related.ready !== false));
   const relatedPosts = getPostsForTool(tool.slug);
 
   return (
@@ -73,11 +72,16 @@ export default function SeoContentBlock({
           </div>
         </div>
 
-        {/* Recommended partners — affiliate links, clearly disclosed */}
-        <AffiliateBox
-          type={getAffiliateTypeForTool(tool.slug)}
-          country={g.key !== "global" ? g.label : undefined}
-        />
+        <p className="text-sm text-gray-600">Estimates by <Link href="/about" className="underline">MoneyToolsLab</Link>. For education only. Check the figures against your contract.
+          {" "}<Link className="underline" href="/contact">Report a calculation issue</Link>.
+        </p>
+        <p className="text-sm">Further reading from {g.label === "Global" ? "consumer educators" : "consumer agencies"} · <a className="underline" href={{
+          us: "https://www.consumerfinance.gov/consumer-tools/",
+          uk: "https://www.moneyhelper.org.uk/en",
+          canada: "https://www.canada.ca/en/financial-consumer-agency/services.html",
+          nigeria: "https://www.cbn.gov.ng/ConsumerProtection/",
+          global: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+        }[g.key]}>{({ us:"CFPB", uk:"MoneyHelper", canada:"Financial Consumer Agency of Canada", nigeria:"Central Bank of Nigeria", global:"Investor.gov" })[g.key]}</a></p>
       </div>
 
       {/* Related calculators */}
@@ -86,7 +90,7 @@ export default function SeoContentBlock({
           <h2 className="text-base font-semibold text-gray-900 mb-3">
             Related calculators
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div data-related-tools className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {relatedTools.map((related) => (
               <Link
                 key={related.slug}

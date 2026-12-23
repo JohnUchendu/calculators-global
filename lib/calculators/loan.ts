@@ -9,6 +9,7 @@
 export interface LoanInputs {
   principal: number;      // loan amount
   annualRate: number;     // annual interest rate as a percentage, e.g. 7.5
+  extraMonthly?: number;
   termMonths: number;     // loan duration in months
 }
 
@@ -49,73 +50,47 @@ export interface MortgageSummary extends LoanSummary {
 //   r = monthly interest rate (annual / 12 / 100)
 //   n = number of months
 
+function valid({ principal, annualRate, termMonths, extraMonthly = 0 }: LoanInputs) {
+  return Number.isFinite(principal) && principal > 0 &&
+    Number.isFinite(annualRate) && annualRate >= 0 && annualRate <= 100 &&
+    Number.isInteger(termMonths) && termMonths > 0 && termMonths <= 600 &&
+    Number.isFinite(extraMonthly) && extraMonthly >= 0;
+}
+
 export function calculateMonthlyPayment(inputs: LoanInputs): number {
+  if (!valid(inputs)) return 0;
   const { principal, annualRate, termMonths } = inputs;
-
-  if (principal <= 0 || termMonths <= 0) return 0;
-
-  // Zero-interest loan — just divide principal evenly
-  if (annualRate === 0) return principal / termMonths;
-
-  const r = annualRate / 12 / 100;
-  const n = termMonths;
-  const payment = (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-
-  return payment;
+  const r = annualRate / 1200;
+  // Avoid subtracting nearly equal numbers for very small rates.
+  return r ? principal * r / -Math.expm1(-termMonths * Math.log1p(r)) : principal / termMonths;
 }
-
-// ── Full loan summary ─────────────────────────
-
-export function calculateLoanSummary(inputs: LoanInputs): LoanSummary {
-  const { principal, annualRate, termMonths } = inputs;
-  const monthlyPayment = calculateMonthlyPayment(inputs);
-  const totalPayment = monthlyPayment * termMonths;
-  const totalInterest = totalPayment - principal;
-
-  return {
-    monthlyPayment,
-    totalPayment,
-    totalInterest,
-    totalPrincipal: principal,
-    effectiveRate: annualRate / 12 / 100,
-  };
-}
-
-// ── Amortization schedule ─────────────────────
 
 export function generateAmortization(inputs: LoanInputs): AmortizationRow[] {
-  const { principal, annualRate, termMonths } = inputs;
-
-  if (principal <= 0 || termMonths <= 0) return [];
-
-  const r = annualRate === 0 ? 0 : annualRate / 12 / 100;
-  const monthlyPayment = calculateMonthlyPayment(inputs);
+  if (!valid(inputs)) return [];
+  const payment = calculateMonthlyPayment(inputs) + (inputs.extraMonthly ?? 0);
   const rows: AmortizationRow[] = [];
-  let balance = principal;
-
-  for (let month = 1; month <= termMonths; month++) {
-    const interestPayment = balance * r;
-    const principalPayment = Math.min(monthlyPayment - interestPayment, balance);
-    balance = Math.max(balance - principalPayment, 0);
-
-    rows.push({
-      month,
-      payment: monthlyPayment,
-      principal: principalPayment,
-      interest: interestPayment,
-      balance,
-    });
-
-    // Safety: if balance is effectively zero, stop
-    if (balance < 0.01) break;
+  let balance = inputs.principal;
+  for (let month = 1; month <= inputs.termMonths && balance > 0; month++) {
+    const interest = balance * (inputs.annualRate / 1200);
+    const principal = month === inputs.termMonths || payment >= balance + interest - 1e-8
+      ? balance : payment - interest;
+    balance -= principal;
+    rows.push({ month, interest, principal, balance, payment: principal + interest });
   }
-
   return rows;
 }
 
-// ── Yearly amortization summary ───────────────
-// Collapses monthly rows into annual totals for
-// a shorter "by year" breakdown table.
+export function calculateLoanSummary(inputs: LoanInputs): LoanSummary {
+  const rows = generateAmortization(inputs);
+  const totalInterest = rows.reduce((sum, row) => sum + row.interest, 0);
+  const totalPrincipal = rows.length ? inputs.principal : 0;
+  return {
+    monthlyPayment: rows[0]?.payment ?? 0,
+    totalPayment: totalPrincipal + totalInterest,
+    totalInterest, totalPrincipal,
+    effectiveRate: rows.length ? inputs.annualRate / 1200 : 0,
+  };
+}
 
 export interface YearlyAmortizationRow {
   year: number;

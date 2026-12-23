@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.moneytoolslab.com/privacy-policy" },
 };
 
-const LAST_UPDATED = "April 2026";
+const LAST_UPDATED = "December 23, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -35,7 +36,7 @@ export default function PrivacyPolicyPage() {
               <h2 className="text-base font-semibold text-gray-900 mb-3">1. Overview</h2>
               <p>
                 This Privacy Policy explains how <strong className="text-gray-800">JKTL LLC</strong>{" "}
-                ("MoneyToolsLab", "we", "us") handles information when you use{" "}
+                as MoneyToolsLab handles information when you use{" "}
                 <strong>www.moneytoolslab.com</strong>. Our calculators are
                 free to use and do not require an account or sign-up.
               </p>
@@ -78,13 +79,7 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-base font-semibold text-gray-900 mb-3">4. Cookies and similar technologies</h2>
               <p>
-                We may use cookies and similar technologies for essential site
-                functionality, to remember your preferences, and to
-                understand how visitors use the site through analytics.
-                Third-party services we use (such as analytics or advertising
-                partners) may set their own cookies subject to their own
-                privacy policies. You can control or disable cookies through
-                your browser settings at any time.
+                Optional measurement is off unless you consent. When enabled, browser storage remembers your choice and whether you have visited before. We count pages, search arrivals, calculator interactions, valid results and related tool clicks. Events exclude financial inputs, results, query strings and full referrers. The receiving server can see network information such as your IP address. You can turn measurement off using the control below. Advertising requires separate consent where applicable.
               </p>
             </section>
 
@@ -93,12 +88,12 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-base font-semibold text-gray-900 mb-3">5. Advertising and affiliate links</h2>
               <p>
-                MoneyToolsLab may display advertising and contains affiliate
+                MoneyToolsLab may display advertising and clearly labelled affiliate
                 links to third-party financial products and services, as
                 described in our{" "}
-                <a href="/terms" className="text-green-600 hover:text-green-700 transition-colors">
+                <Link href="/terms" className="text-green-600 hover:text-green-700 transition-colors">
                   Terms of Use
-                </a>. Advertising and affiliate partners may use cookies or
+                </Link>. Advertising and affiliate partners may use cookies or
                 similar technologies to serve relevant ads and measure
                 performance. We do not share the values you enter into our
                 calculators with advertisers.
@@ -133,7 +128,7 @@ export default function PrivacyPolicyPage() {
             <div className="h-px bg-gray-100" />
 
             <section>
-              <h2 className="text-base font-semibold text-gray-900 mb-3">8. Children's privacy</h2>
+              <h2 className="text-base font-semibold text-gray-900 mb-3">8. Privacy for children</h2>
               <p>
                 MoneyToolsLab is not directed at children under 13, and we do
                 not knowingly collect personal information from children.
@@ -161,7 +156,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 We may update this Privacy Policy from time to time. Changes
                 are effective immediately upon posting to this page, and the
-                "Last updated" date above will reflect the most recent
+                revision date above will reflect the most recent
                 revision.
               </p>
             </section>

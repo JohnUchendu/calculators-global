@@ -5,9 +5,10 @@ import ToolCard from "@/components/ui/ToolCard";
 import { CATEGORIES, TOOLS_BY_CATEGORY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "MoneyToolsLab — Free Finance & Money Calculators (2026)",
+  title: "Free Finance & Money Calculators",
+  alternates: { canonical: "/" },
   description:
-    "Free finance and everyday money calculators, updated for 2026. Loan, mortgage, EMI, compound interest, savings, retirement and more. No sign-up required.",
+    "Free finance and everyday money calculators. Loan, mortgage, EMI, compound interest, savings, retirement and more. No sign-up required.",
 };
 
 export default function HomePage() {
@@ -28,26 +29,13 @@ export default function HomePage() {
               <span>✓</span> Free · No sign-up 
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-              Free Finance & Money Calculators <span className="text-gray-400">(2026)</span>
+              Free Finance & Money Calculators
             </h1>
             <p className="text-lg text-gray-500 max-w-2xl mx-auto">
               Fast, accurate calculators for loans, savings, investments,
               and everyday money decisions.
             </p>
 
-            {/* Stats */}
-            <div className="flex items-center justify-center gap-8 mt-8">
-              {[
-                // { value: "9",  label: "Calculators" },
-                // { value: "4",  label: "Countries"   },
-                // { value: "0",  label: "Sign-ups"    },
-              ].map(({ value, label }) => (
-                <div key={label} className="text-center">
-                  <div className="text-2xl font-bold text-gray-900">{value}</div>
-                  <div className="text-sm text-gray-400">{label}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 

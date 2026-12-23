@@ -7,8 +7,9 @@
 
 import type { Metadata } from "next";
 import { TOOLS, getAllSlugs } from "@/lib/constants";
-import { GEO_CONFIGS, getGeoBySlug } from "@/lib/geo";
+import { getGeoBySlug } from "@/lib/geo";
 import { getSeoContent } from "@/lib/seo";
+import { getCalculatorCopy } from "@/lib/calculator-copy";
 
 const SITE_URL   = "https://www.moneytoolslab.com";
 const SITE_NAME  = "MoneyToolsLab";
@@ -41,39 +42,8 @@ export async function generateToolMetadata(
   }
 
   const geoLabel  = geo.key !== "global" ? ` in ${geo.label}` : "";
-  const geoSymbol = geo.key !== "global" ? ` (${geo.currencySymbol})` : "";
-  const geoFlag   = geo.key !== "global" ? `${geo.flag} ` : "";
-
-  const title       = `Free ${tool.title}${geoLabel} (2026)${geoSymbol}`;
-  const description = `${geoFlag}Free ${tool.title}${geoLabel} for 2026. ${tool.description} No sign-up required. Instant results.`;
+  const { title, description } = getCalculatorCopy(tool, geo);
   const canonical   = `${SITE_URL}/${slug}`;
-
-  // Pull FAQ content for keyword enrichment
-  const seoContent = getSeoContent(baseSlug, geo);
-  const faqKeywords = seoContent.faqs
-    .map((f) => f.q)
-    .slice(0, 4);
-
-  const keywords = [
-    ...tool.keywords,
-    ...(geo.key !== "global"
-      ? [
-          geo.label,
-          geo.seo.countryAdj,
-          geo.currency,
-          `${tool.shortTitle} ${geo.label}`,
-          `free ${tool.shortTitle.toLowerCase()} ${geo.label}`,
-          `${tool.shortTitle.toLowerCase()} ${geo.label} calculator`,
-        ]
-      : []),
-    `free ${tool.shortTitle.toLowerCase()} calculator`,
-    `${tool.shortTitle.toLowerCase()} calculator 2026`,
-    "online calculator",
-    "free calculator",
-    "2026",
-    SITE_NAME.toLowerCase(),
-    ...faqKeywords,
-  ];
 
   return {
     // ── Core ──────────────────────────────────
@@ -82,7 +52,7 @@ export async function generateToolMetadata(
     generator:       "Next.js",
     applicationName: SITE_NAME,
     referrer:        "origin-when-cross-origin",
-    keywords,
+
 
     // ── Authorship ────────────────────────────
     authors:   [{ name: AUTHOR, url: SITE_URL }],
@@ -116,7 +86,7 @@ export async function generateToolMetadata(
       siteName:    SITE_NAME,
       title,
       description,
-      locale:      geo.locale,
+      locale:      geo.locale.replace("-", "_"),
       images: [
         {
           url:    `/og/${tool.slug}.png`,   // generate per-tool OG images later

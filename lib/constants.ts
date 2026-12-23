@@ -64,7 +64,7 @@ export const TOOLS: Tool[] = [
     title: "Mortgage Calculator",
     shortTitle: "Mortgage",
     description:
-      "Estimate your monthly mortgage payment including principal, interest, and see a full repayment breakdown for your home loan.",
+      "Estimate your monthly mortgage payment including principal and interest. See your loan-to-value ratio.",
     category: "Loan & Credit",
     icon: Home,
     keywords: ["mortgage calculator", "home loan", "monthly mortgage payment", "house loan"],

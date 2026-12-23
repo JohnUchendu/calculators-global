@@ -21,7 +21,7 @@ export default function ContactPage() {
               Contact us
             </h1>
             <p className="text-gray-500 text-lg">
-              We read every message. Typical response time is 1–2 business days.
+              For calculation corrections, include the page and a sample scenario. Leave out personal financial details.
             </p>
           </div>
         </div>

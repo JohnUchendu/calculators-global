@@ -32,8 +32,7 @@ export async function generateMetadata(
   return {
     title:           post.title,
     description:     post.excerpt,
-    keywords:        post.keywords,
-    authors:         [{ name: post.author, url: SITE_URL }],
+    authors:         [{ name: post.author, url: SITE_URL + "/about" }],
     creator:         SITE_NAME,
     publisher:       SITE_NAME,
     generator:       "Next.js",
@@ -52,10 +51,10 @@ export async function generateMetadata(
       modifiedTime:  post.updatedAt ?? post.publishedAt,
       authors:   [post.author],
       images: [{
-        url:    `/og/blog-${slug}.png`,
+        url:    post.featuredImage ?? "/og/default.png",
         width:  1200,
         height: 630,
-        alt:    post.title,
+        alt:    "MoneyToolsLab",
       }],
     },
     twitter: {

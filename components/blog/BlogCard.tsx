@@ -57,7 +57,7 @@ export default function BlogCard({ post }: BlogCardProps) {
 
           {/* Date */}
           <span className="text-xs text-gray-400">
-            {new Date(post.publishedAt).toLocaleDateString("en-US", {
+            {new Date(post.publishedAt).toLocaleDateString("en-US", { timeZone: "UTC",
               month: "short",
               year:  "numeric",
             })}

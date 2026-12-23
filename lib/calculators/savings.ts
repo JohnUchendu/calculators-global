@@ -178,7 +178,7 @@ export function calculateRetirement(inputs: RetirementInputs): RetirementResult 
   const retirementRate = (annualReturn - inflationRate) / 100;
 
   let requiredNestEgg = 0;
-  if (retirementRate > 0) {
+  if (retirementRate !== 0) {
     requiredNestEgg =
       annualIncomeNeeded * ((1 - Math.pow(1 + retirementRate, -retirementDuration)) / retirementRate);
   } else {

@@ -52,12 +52,16 @@ export default function AboutPage() {
               </p>
               <p>
                 Every calculator on this site is free to use, requires no
-                registration, and works instantly in your browser. No data is
-                stored or transmitted.
+                registration, and works instantly in your browser. Calculator inputs stay in your browser.
               </p>
             </div>
           </section>
 
+          <section className="space-y-3">
+            <h2 className="text-xl font-semibold">Methods and corrections</h2>
+            <p>MoneyToolsLab publishes these guides under its own name. AI assisted with drafting and code changes. Calculator examples use the formulas described on each page. Sample rates illustrate scenarios and are independent of live lender offers.</p>
+            <p>Automated checks cover selected calculations. We make no claim of independent professional review. For a correction, send the page address and a fictional example through our <Link className="underline" href="/contact">contact page</Link>. Please omit personal account details.</p>
+          </section>
           {/* Our mission */}
           <section>
             <h2 className="text-xl font-semibold text-gray-900 mb-4">
@@ -88,10 +92,8 @@ export default function AboutPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { title: "Loan calculators",     desc: "EMI, mortgage, personal loan, car loan — with full amortization schedules." },
+                { title: "Loan calculators",     desc: "Mortgage and EMI estimates plus payment schedules for car, personal and general loans." },
                 { title: "Savings tools",        desc: "Compound interest, savings projections, retirement planning." },
-                { title: "Everyday math",        desc: "Tip, discount, percentage, BMI, age and date calculators." },
-                { title: "Income tools",         desc: "Salary increment, net pay, budget planner, ROI calculator." },
               ].map((item) => (
                 <div
                   key={item.title}

@@ -7,7 +7,6 @@ import {
   CATEGORIES,
   TOOLS_BY_CATEGORY,
   CATEGORY_COLORS,
-  type Category,
 } from "@/lib/constants";
 
 export default function Sidebar() {
@@ -18,9 +17,6 @@ export default function Sidebar() {
     TOOLS_BY_CATEGORY[cat].some((t) => t.ready !== false)
   );
 
-  const activeCategory = readyCategories.find((cat) =>
-    TOOLS_BY_CATEGORY[cat].some((t) => pathname === `/${t.slug}`)
-  );
 
   return (
     <aside className="hidden lg:flex flex-col w-64 shrink-0">

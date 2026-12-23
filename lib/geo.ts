@@ -33,7 +33,6 @@ export interface GeoConfig {
   seo: {
     countryAdj: string;        // "Nigerian"
     rateNote: string;          // shown in InfoBox
-    popularLenders: string[];  // named in SEO content
   };
 }
 
@@ -61,8 +60,7 @@ export const GEO_CONFIGS: Record<GeoKey, GeoConfig> = {
     },
     seo: {
       countryAdj: "Global",
-      rateNote: "Rates vary by lender and credit score.",
-      popularLenders: ["banks", "credit unions", "online lenders"],
+      rateNote: "These are sample inputs. Check whether your quote uses a fixed nominal rate and monthly payments. Fees and insurance are excluded.",
     },
   },
 
@@ -89,9 +87,7 @@ export const GEO_CONFIGS: Record<GeoKey, GeoConfig> = {
     },
     seo: {
       countryAdj: "Nigerian",
-      rateNote:
-        "Nigerian lending rates are set by commercial banks and are influenced by the CBN Monetary Policy Rate (MPR). Rates typically range from 18%–30% per annum.",
-      popularLenders: ["Access Bank", "GTBank", "First Bank", "Zenith Bank", "UBA"],
+      rateNote: "These are sample inputs. Check whether your quote uses a fixed nominal rate and monthly payments. Fees and insurance are excluded.",
     },
   },
 
@@ -118,9 +114,7 @@ export const GEO_CONFIGS: Record<GeoKey, GeoConfig> = {
     },
     seo: {
       countryAdj: "UK",
-      rateNote:
-        "UK interest rates are influenced by the Bank of England base rate. Personal loan rates typically range from 3%–30% APR depending on your credit score.",
-      popularLenders: ["Barclays", "Lloyds", "NatWest", "HSBC", "Santander"],
+      rateNote: "These are sample inputs. Check whether your quote uses a fixed nominal rate and monthly payments. Fees and insurance are excluded.",
     },
   },
 
@@ -147,9 +141,7 @@ export const GEO_CONFIGS: Record<GeoKey, GeoConfig> = {
     },
     seo: {
       countryAdj: "American",
-      rateNote:
-        "US interest rates are influenced by the Federal Reserve federal funds rate. Mortgage rates and personal loan rates vary significantly by lender and credit score.",
-      popularLenders: ["Chase", "Bank of America", "Wells Fargo", "Citibank", "US Bank"],
+      rateNote: "These are sample inputs. Check whether your quote uses a fixed nominal rate and monthly payments. Fees and insurance are excluded.",
     },
   },
 
@@ -176,9 +168,7 @@ export const GEO_CONFIGS: Record<GeoKey, GeoConfig> = {
     },
     seo: {
       countryAdj: "Canadian",
-      rateNote:
-        "Canadian rates are influenced by the Bank of Canada overnight rate. Mortgage rates are typically fixed for 5-year terms and vary by lender.",
-      popularLenders: ["RBC", "TD Bank", "Scotiabank", "BMO", "CIBC"],
+      rateNote: "These are sample inputs. Check whether your quote uses a fixed nominal rate and monthly payments. Fees and insurance are excluded.",
     },
   },
 };

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.moneytoolslab.com/terms" },
 };
 
-const LAST_UPDATED = "April 2026";
+const LAST_UPDATED = "December 23, 2026";
 
 export default function TermsPage() {
   return (
@@ -91,7 +91,7 @@ export default function TermsPage() {
             <section>
               <h2 className="text-base font-semibold text-gray-900 mb-3">5. Affiliate links</h2>
               <p>
-                MoneyToolsLab contains affiliate links to third-party products and
+                MoneyToolsLab may include disclosed affiliate links to third-party products and
                 services. When you click an affiliate link and complete a purchase or
                 registration, we may receive a commission. This does not affect the
                 price you pay. Affiliate relationships do not influence our editorial

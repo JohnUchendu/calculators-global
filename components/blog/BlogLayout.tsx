@@ -16,7 +16,7 @@ interface BlogLayoutProps {
 export default function BlogLayout({ post, children }: BlogLayoutProps) {
   const colors       = BLOG_CATEGORY_COLORS[post.category];
   const relatedPosts = getRelatedPosts(post.slug);
-  const relatedCalcs = TOOLS.filter((t) => post.relatedCalcs.includes(t.slug));
+  const relatedCalcs = TOOLS.filter((t) => t.ready !== false && post.relatedCalcs.includes(t.slug));
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -51,10 +51,10 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
 
           {/* Meta row */}
           <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400 pt-4 border-t border-gray-100">
-            <span>By {post.author}</span>
+            <Link href="/about">By {post.author}</Link>
             <span>·</span>
             <span>
-              {new Date(post.publishedAt).toLocaleDateString("en-US", {
+              {new Date(post.publishedAt).toLocaleDateString("en-US", { timeZone: "UTC",
                 month: "long",
                 day:   "numeric",
                 year:  "numeric",
@@ -110,7 +110,7 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
                 qualified financial advisor before making financial decisions.
                 {post.updatedAt && (
                   <> Last updated:{" "}
-                    {new Date(post.updatedAt).toLocaleDateString("en-US", {
+                    {new Date(post.updatedAt).toLocaleDateString("en-US", { timeZone: "UTC",
                       month: "long", year: "numeric"
                     })}.
                   </>

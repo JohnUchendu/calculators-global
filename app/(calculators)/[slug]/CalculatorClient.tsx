@@ -1,13 +1,10 @@
 // app/(calculators)/[slug]/CalculatorClient.tsx
 "use client";
 
-import { useParams } from "next/navigation"; // optional if you still need it
+import LoanPlanner from "@/components/calculator/LoanPlanner";
 import {
-  LoanCalculatorGeo,
   EmiCalculatorGeo,
   MortgageCalculatorGeo,
-  PersonalLoanCalculatorGeo,
-  CarLoanCalculatorGeo,
   CompoundInterestCalculatorGeo,
   SimpleInterestCalculatorGeo,
   SavingsCalculatorGeo,
@@ -18,22 +15,28 @@ import { GeoKey } from "@/lib/geo";
 type CalcComponent = React.ComponentType<{ geoKey: GeoKey }>;
 
 const CALCULATOR_REGISTRY: Record<string, CalcComponent> = {
-  "loan-calculator":               LoanCalculatorGeo,
-  "emi-calculator":                EmiCalculatorGeo,
-  "mortgage-calculator":           MortgageCalculatorGeo,
-  "personal-loan-calculator":      PersonalLoanCalculatorGeo,
-  "car-loan-calculator":           CarLoanCalculatorGeo,
-  "compound-interest-calculator":  CompoundInterestCalculatorGeo,
-  "simple-interest-calculator":    SimpleInterestCalculatorGeo,
-  "savings-calculator":            SavingsCalculatorGeo,
+  "loan-calculator": ({ geoKey }) => (
+    <LoanPlanner geoKey={geoKey} slug="loan-calculator" />
+  ),
+  "emi-calculator": EmiCalculatorGeo,
+  "mortgage-calculator": MortgageCalculatorGeo,
+  "personal-loan-calculator": ({ geoKey }) => (
+    <LoanPlanner geoKey={geoKey} slug="personal-loan-calculator" />
+  ),
+  "car-loan-calculator": ({ geoKey }) => (
+    <LoanPlanner geoKey={geoKey} slug="car-loan-calculator" />
+  ),
+  "compound-interest-calculator": CompoundInterestCalculatorGeo,
+  "simple-interest-calculator": SimpleInterestCalculatorGeo,
+  "savings-calculator": SavingsCalculatorGeo,
   "retirement-savings-calculator": RetirementSavingsCalculatorGeo,
 };
 
-export default function CalculatorClient({ 
-  baseSlug, 
-  geoKey 
-}: { 
-  baseSlug: string; 
+export default function CalculatorClient({
+  baseSlug,
+  geoKey,
+}: {
+  baseSlug: string;
   geoKey: GeoKey;
 }) {
   const Calculator = CALCULATOR_REGISTRY[baseSlug];
