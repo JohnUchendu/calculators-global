@@ -20,7 +20,7 @@ export default function SeoContentBlock({
   const geoSuffix  = g.key !== "global" ? g.urlSuffix : "";
   const relatedTools = content.relatedSlugs
     .map((slug) => TOOLS.find((t) => t.slug === slug))
-    .filter(Boolean) as Tool[];
+    .filter((related): related is Tool => Boolean(related && related.ready !== false));
   const relatedPosts = getPostsForTool(tool.slug);
 
   return (

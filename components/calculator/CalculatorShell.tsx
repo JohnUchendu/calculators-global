@@ -3,14 +3,18 @@
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import Badge from "@/components/ui/Badge";
 import { type Tool, CATEGORY_COLORS } from "@/lib/constants";
+import { GEO_CONFIGS, type GeoKey } from "@/lib/geo";
+import { getCalculatorCopy } from "@/lib/calculator-copy";
 
 interface CalculatorShellProps {
   tool: Tool;
+  geoKey?: GeoKey;
   children: React.ReactNode;
 }
 
-export default function CalculatorShell({ tool, children }: CalculatorShellProps) {
+export default function CalculatorShell({ tool, children, geoKey = "global" }: CalculatorShellProps) {
   const colors = CATEGORY_COLORS[tool.category];
+  const copy = getCalculatorCopy(tool, GEO_CONFIGS[geoKey]);
 
   return (
     <div className="w-full">
@@ -26,14 +30,13 @@ export default function CalculatorShell({ tool, children }: CalculatorShellProps
           </div>
           <div>
             <h1 className="text-2xl font-bold text-gray-900 mb-1">
-              Free {tool.title}{" "}
-              <span className="text-gray-400 font-semibold">(2026)</span>
+              {copy.heading}
             </h1>
             <Badge category={tool.category} />
           </div>
         </div>
         <p className="text-gray-500 text-sm mt-2 max-w-2xl leading-relaxed">
-          {tool.description}
+          {copy.description}
         </p>
       </div>
 
